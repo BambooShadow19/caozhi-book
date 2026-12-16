@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>子建行年 · 卷一 少年意气</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    background: #0f1420;
+    color: #e8e0d0;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* ===== 封面区 ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: linear-gradient(180deg, #0f1420 0%, #1a2332 50%, #0f1420 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  
+  .hero-tag {
+    font-size: 12px;
+    letter-spacing: 8px;
+    color: #8a7f6a;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+  
+  .hero-title {
+    font-size: 52px;
+    font-weight: 700;
+    color: #e8e0d0;
+    letter-spacing: 12px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+  }
+  
+  .hero-sub {
+    font-size: 16px;
+    color: #a89880;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+  }
+  
+  .hero-dates {
+    font-size: 14px;
+    color: #6a5f4a;
+    letter-spacing: 3px;
+    margin-bottom: 60px;
+  }
+  
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #5a5040;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: bounce 2s infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  
+  /* ===== 内容区 ===== */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  
+  .section {
+    padding: 60px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #d4af37;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212,175,55,0.4), transparent);
+  }
+  
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e8e0d0;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  
+  .section p {
+    font-size: 15px;
+    color: #b8ae9a;
+    margin-bottom: 16px;
+    text-indent: 2em;
+  }
+  
+  .section p:first-of-type {
+    text-indent: 0;
+  }
+  
+  .section p.no-indent {
+    text-indent: 0;
+  }
+  
+  .highlight {
+    color: #d4af37;
+    font-weight: 600;
+  }
+  
+  /* ===== 时间轴 ===== */
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    margin-top: 30px;
+  }
+  
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(212,175,55,0.6), rgba(212,175,55,0.1));
+  }
+  
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+    padding-left: 20px;
+  }
+  
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d4af37;
+    border: 2px solid #0f1420;
+    box-shadow: 0 0 8px rgba(212,175,55,0.4);
+  }
+  
+  .timeline-year {
+    font-size: 13px;
+    color: #d4af37;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  
+  .timeline-text {
+    font-size: 14px;
+    color: #b8ae9a;
+    line-height: 1.8;
+  }
+  
+  /* ===== 引用块 ===== */
+  .quote-block {
+    background: rgba(212, 175, 55, 0.05);
+    border-left: 3px solid #d4af37;
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  
+  .quote-text {
+    font-size: 16px;
+    color: #e8e0d0;
+    font-style: italic;
+    line-height: 2;
+    letter-spacing: 1px;
+  }
+  
+  .quote-source {
+    font-size: 12px;
+    color: #8a7f6a;
+    margin-top: 12px;
+    text-align: right;
+  }
+  
+  /* ===== 折叠面板 ===== */
+  .accordion {
+    margin-top: 20px;
+  }
+  
+  .accordion-item {
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  
+  .accordion-item.open {
+    border-color: rgba(212,175,55,0.4);
+  }
+  
+  .accordion-header {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.02);
+    transition: background 0.3s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .accordion-header:active {
+    background: rgba(212,175,55,0.08);
+  }
+  
+  .accordion-title {
+    font-size: 15px;
+    color: #e8e0d0;
+    letter-spacing: 1px;
+  }
+  
+  .accordion-icon {
+    color: #d4af37;
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+  
+  .accordion-item.open .accordion-icon {
+    transform: rotate(45deg);
+  }
+  
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  
+  .accordion-content {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #b8ae9a;
+    line-height: 1.9;
+    border-top: 1px solid rgba(212,175,55,0.1);
+  }
+  
+  /* ===== 页脚 ===== */
+  .footer {
+    text-align: center;
+    padding: 60px 24px 40px;
+    color: #5a5040;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+  
+  .footer .book-title {
+    font-size: 16px;
+    color: #8a7f6a;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="hero">
+  <div class="hero-tag">子建行年</div>
+  <div class="hero-title">卷一</div>
+  <div class="hero-sub">少 年 意 气</div>
+  <div class="hero-dates">建安时期 · 192 — 220</div>
+  <div class="scroll-hint">向下滚动 ↓</div>
+</div>
+
+<div class="content">
+
+  <!-- 时代背景 -->
+  <div class="section">
+    <div class="section-label">时代背景</div>
+    <div class="section-title">汉末烽烟，建安风骨</div>
+    
+    <p class="no-indent">东汉末年，朝纲不振，群雄并起。中平六年（189年），汉灵帝驾崩，何进被杀，董卓入京，天下大乱。各地军阀纷纷起兵自保，汉室权威荡然无存。</p>
+    
+    <p>曹操挟天子以令诸侯，于建安元年（196年）迁都许昌，开创了"建安文学"的黄金时代。建安是汉献帝的年号，这个时期因战乱而人口锐减，却因文人荟萃而思想活跃，被后世称为"建安风骨"。</p>
+    
+    <p>曹植生于建安元年（192年），时年东汉末年的战乱已经蔓延全国。他十六岁随父曹操征战，十九岁赋《铜雀台》，名动天下，被誉为"建安七子"之首。</p>
+    
+    <div class="quote-block">
+      <div class="quote-text">"世有凯风，颓波时迈，民无澹志，惟古之人。"</div>
+      <div class="quote-source">——曹植《薤露行》</div>
+    </div>
+    
+    <p class="no-indent">建安二十二年（217年），曹操病重，立曹丕为太子。曹植被贬为平原侯，离开了权力中心。但在这之前，他已经用才华和诗篇，写下了中国文学史上最璀璨的篇章之一。</p>
+  </div>
+
+  <!-- 曹植的处境 -->
+  <div class="section">
+    <div class="section-label">曹植其人</div>
+    <div class="section-title">少年天才的意气风发</div>
+    
+    <p class="no-indent">曹植字子建，曹操第四子，自幼聪颖过人。史载其"少有逸才，辩捷过人"，七步成诗的传说虽未必可靠，但他确实是建安七子中文学才华最突出的一个。</p>
+    
+    <p>少年曹植的诗歌充满了昂扬的英雄气概和浪漫主义色彩。《白马篇》写的是"但为君故，沉吟至今"的壮志，《名都篇》描绘了洛阳的繁华，《斗鸡诗》展现了贵公子的生活情趣。</p>
+    
+    <p>建安十五年（210年），曹操在邺城西门外修建铜雀台，命诸子各赋一篇。曹植当场作《铜雀台赋》，曹操读后大悦，"意有所不安"——他意识到这个儿子的才华可能威胁到太子曹丕的地位。</p>
+    
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-title">建安七子与曹植的位置</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            建安七子指孔融、陈琳、王粲、徐干、阮瑀、应玚、刘桢七人，是汉末建安时期最有名的文学家。曹植虽不在七子之列，但文学才华远超七子，被誉为"建安之杰"。他与曹丕既是兄弟又是竞争对手，这种复杂关系贯穿了他的一生。
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-title">夺嗣之争的开端</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            曹操晚年一直在曹丕和曹植之间犹豫。曹植才华横溢但性格恣意不羁，曹丕虽才略逊色但性格谨慎、善于结交权贵。建安二十二年（217年），曹操病重，最终立曹丕为太子。曹植被贬为平原侯，从此开始了他坎坷的人生。
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-title">铜雀台赋的意义</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            《铜雀台赋》是曹植十九岁时的作品，描绘铜雀台的宏伟气象，展现了少年才子的意气风发。这篇赋不仅让曹植名动天下，也让曹操意识到儿子的威胁。赋中"扬德以颂声，明光以彩日"等句，展现了曹植对建功立业的渴望。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 创作心境 -->
+  <div class="section">
+    <div class="section-label">创作心境</div>
+    <div class="section-title">意气风发的少年</div>
+    
+    <p class="no-indent">卷一收录的诗篇，展现了曹植最意气风发的时期。这些诗歌中有少年人的浪漫，有英雄的豪迈，有对未来的无限憧憬。</p>
+    
+    <p>《白马篇》写的是贵公子的理想——"捐躯赴国难，视死忽如归"；《名都篇》描绘了洛阳的繁华景象，"国闾之富，心实扬声"；《公宴诗》记录了曹操宴请诸将时的盛况；《斗鸡诗》则展现了少年曹植生活中的一面——他也会为了斗鸡而兴致勃勃。</p>
+    
+    <p>这些诗篇虽然主题各异，但都贯穿着一股昂扬向上的精神力量。曹植还没有经历夺嗣之争的残酷打击，他的诗歌是纯粹的、自由的、充满生命力的。</p>
+    
+    <div class="quote-block">
+      <div class="quote-text">"白马饰金羁，连翩西北驰。弓形明月满，马足轻风疾。"</div>
+      <div class="quote-source">——曹植《白马篇》</div>
+    </div>
+  </div>
+
+  <!-- 代表篇目 -->
+  <div class="section">
+    <div class="section-label">代表篇目</div>
+    <div class="section-title">本卷收录诗作</div>
+    
+    <p class="no-indent">卷一收录曹植建安时期的代表作，包括诗歌与赋共计十余篇，展现了他从少年到青年时期的创作风貌。</p>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">约207年 · 建安十二年</div>
+        <div class="timeline-text">《铜雀台赋》——十九岁的少年得志之作，奠定文学声名</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">约208-209年</div>
+        <div class="timeline-text">《名都篇》——描绘洛阳繁华，展现少年眼中的理想都市</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">约210-215年</div>
+        <div class="timeline-text">《白马篇》《公宴诗》《斗鸡诗》《赠丁仪》等——少年意气风发的代表作</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">约216-217年</div>
+        <div class="timeline-text">《侍从游燕歌》《丹霞蔽日行》《薤露行》等——建安末期作品</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="book-title">子 建 行 年</div>
+  <div>卷一 · 少年意气</div>
+  <div style="margin-top: 8px;">建安时期 192—220</div>
+</div>
+
+<script>
+// 滚动触发动画
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+sections.forEach(s => observer.observe(s));
+
+// 手风琴交互
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  
+  // 关闭所有
+  document.querySelectorAll('.accordion-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.accordion-body').style.maxHeight = '0';
+  });
+  
+  // 打开当前（如果之前是关闭的）
+  if (!isOpen) {
+    item.classList.add('open');
+    const body = item.querySelector('.accordion-body');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+</script>
+
+</body>
+</html>
