@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>子建行年 · 卷二 中年转折</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    background: #0f1420;
+    color: #e8e0d0;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: linear-gradient(180deg, #0f1420 0%, #1a2332 50%, #0f1420 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  
+  .hero-tag {
+    font-size: 12px;
+    letter-spacing: 8px;
+    color: #8a7f6a;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+  
+  .hero-title {
+    font-size: 52px;
+    font-weight: 700;
+    color: #e8e0d0;
+    letter-spacing: 12px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+  }
+  
+  .hero-sub {
+    font-size: 16px;
+    color: #a89880;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+  }
+  
+  .hero-dates {
+    font-size: 14px;
+    color: #6a5f4a;
+    letter-spacing: 3px;
+    margin-bottom: 60px;
+  }
+  
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #5a5040;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: bounce 2s infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  
+  .section {
+    padding: 60px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #d4af37;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212,175,55,0.4), transparent);
+  }
+  
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e8e0d0;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  
+  .section p {
+    font-size: 15px;
+    color: #b8ae9a;
+    margin-bottom: 16px;
+    text-indent: 2em;
+  }
+  
+  .section p:first-of-type {
+    text-indent: 0;
+  }
+  
+  .section p.no-indent {
+    text-indent: 0;
+  }
+  
+  .highlight {
+    color: #d4af37;
+    font-weight: 600;
+  }
+  
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    margin-top: 30px;
+  }
+  
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(212,175,55,0.6), rgba(212,175,55,0.1));
+  }
+  
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+    padding-left: 20px;
+  }
+  
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d4af37;
+    border: 2px solid #0f1420;
+    box-shadow: 0 0 8px rgba(212,175,55,0.4);
+  }
+  
+  .timeline-year {
+    font-size: 13px;
+    color: #d4af37;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  
+  .timeline-text {
+    font-size: 14px;
+    color: #b8ae9a;
+    line-height: 1.8;
+  }
+  
+  .quote-block {
+    background: rgba(212, 175, 55, 0.05);
+    border-left: 3px solid #d4af37;
+    padding: 20px 24px;
+    margin: 24px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  
+  .quote-text {
+    font-size: 16px;
+    color: #e8e0d0;
+    font-style: italic;
+    line-height: 2;
+    letter-spacing: 1px;
+  }
+  
+  .quote-source {
+    font-size: 12px;
+    color: #8a7f6a;
+    margin-top: 12px;
+    text-align: right;
+  }
+  
+  .accordion {
+    margin-top: 20px;
+  }
+  
+  .accordion-item {
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  
+  .accordion-item.open {
+    border-color: rgba(212,175,55,0.4);
+  }
+  
+  .accordion-header {
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.02);
+    transition: background 0.3s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .accordion-header:active {
+    background: rgba(212,175,55,0.08);
+  }
+  
+  .accordion-title {
+    font-size: 15px;
+    color: #e8e0d0;
+    letter-spacing: 1px;
+  }
+  
+  .accordion-icon {
+    color: #d4af37;
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+  
+  .accordion-item.open .accordion-icon {
+    transform: rotate(45deg);
+  }
+  
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  
+  .accordion-content {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #b8ae9a;
+    line-height: 1.9;
+    border-top: 1px solid rgba(212,175,55,0.1);
+  }
+  
+  .footer {
+    text-align: center;
+    padding: 60px 24px 40px;
+    color: #5a5040;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+  
+  .footer .book-title {
+    font-size: 16px;
+    color: #8a7f6a;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">子建行年</div>
+  <div class="hero-title">卷二</div>
+  <div class="hero-sub">中 年 转 折</div>
+  <div class="hero-dates">黄初时期 · 220 — 226</div>
+  <div class="scroll-hint">向下滚动 ↓</div>
+</div>
+
+<div class="content">
+
+  <!-- 时代背景 -->
+  <div class="section">
+    <div class="section-label">时代背景</div>
+    <div class="section-title">改朝换代，失意文人</div>
+    
+    <p class="no-indent">建安二十五年（220年），曹操病逝，曹丕继位称帝，国号魏，改元黄初。曹植——那个才华横溢、意气风发的少年——在夺嗣之争中败给了曹丕，从此失去了权力中心的位置。</p>
+    
+    <p>曹丕登基后对曹植的打压层层加码。先是削爵为平原侯，再是迁往鄄城、临菑、东阿等地，每到一处都受到严密监视。曹植试图通过上书、赋诗、求封等各种方式重新获得朝廷重用，但都被驳回。</p>
+    
+    <p>黄初三年（222年），曹植写下《洛神赋》，借水神洛神的虚构寄托自己的情感。这篇赋成为中国文学史上抒情名篇，也成为他中年转折期的精神缩影。</p>
+    
+    <div class="quote-block">
+      <div class="quote-text">"翩若惊鸿，婉若游龙。"</div>
+      <div class="quote-source">——曹植《洛神赋》</div>
+    </div>
+    
+    <p class="no-indent">黄初六年（225年），曹植被迁封陈王，食邑更少，处境愈发艰难。他的挚友丁仪、丁廙兄弟在曹丕登基后被杀，曹植失去了最后的精神支柱。</p>
+  </div>
+
+  <!-- 曹植的处境 -->
+  <div class="section">
+    <div class="section-label">曹植其人</div>
+    <div class="section-title">被时代裹挟的失意者</div>
+    
+    <p class="no-indent">卷二的曹植，已经不是那个意气风发的少年了。他被贬为平原侯后，经历了多次迁徙，每到一处都受到监视。他试图通过各种方式重新获得朝廷重用，但都被拒绝。</p>
+    
+    <p>《七哀诗》写的是"愿为西南风，长逝入君怀"的哀伤；《赠白马王彪》是他写给兄弟的长诗，表达了兄弟分离后的愤懑；《求自试表》《求通亲亲表》则是他直接向朝廷发出的政治诉求，全部被驳回。</p>
+    
+    <p>黄初三年（222年），曹植写下《洛神赋》。这篇赋借洛神的虚构寄托自己的情感，"凌波微步，罗袜生尘"的描写成为千古绝唱。但赋中"哀高丘之无女，悠悠我思"的哀叹，也暴露了他内心的孤独与无奈。</p>
+    
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-title">洛神赋的创作背景</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            《洛神赋》作于黄初三年（222年），当时曹植被贬为平原侯，居住在鄄城。赋中洛神的虚构，寄托了曹植对美好爱情的渴望，也隐喻了他对朝廷的失望。序言中"黄初三年，余朝京师，还洛阳"暗示了他曾短暂回到洛阳，见到故人旧事，触景生情而作此赋。
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-title">丁仪丁廙之死</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            丁仪、丁廙兄弟是曹植最亲密的朋友和支持者，曾在夺嗣之争中为曹植出谋划策。曹丕登基后，丁氏兄弟被指控谋反，被曹丕下令处死。曹植失去了最后的精神支柱，这件事对他的打击极大，也影响了他后来的创作心境。
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-title">政治诉求的失败</span>
+          <span class="accordion-icon">+</span>
+        </div>
+        <div class="accordion-body">
+          <div class="accordion-content">
+            曹植在黄初时期多次上书朝廷，试图获得重新任用的机会。《求自试表》请求曹丕让他去边疆建功立业，《求通亲亲表》则请求恢复与皇室的关系。这些表文都被驳回，曹植的政治生涯彻底终结。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 创作心境 -->
+  <div class="section">
+    <div class="section-label">创作心境</div>
+    <div class="section-title">从意气到哀愁</div>
+    
+    <p class="no-indent">卷二的诗歌，展现了曹植从意气风发到失意沉沦的转变。这些诗歌中有哀伤、有愤懑、有对现实的无奈，也有对精神世界的逃避。</p>
+    
+    <p>《野田黄雀行》写的是"杨柳青青犹未归，汝家今夜竹门啼"的孤独；《七哀诗》表达了"愿为西南风，长逝入君怀"的哀伤；《赠白马王彪》则是他写给兄弟的长诗，"君兄弟赠我诗，我亦赠君兄弟诗"的真挚情感中藏着深深的政治失意。</p>
+    
+    <p>《洛神赋》是卷二的高潮，也是曹植中年心境的缩影。他借洛神的虚构寄托自己的情感，"翩若惊鸿，婉若游龙"的描写成为千古绝唱，但"哀高丘之无女，悠悠我思"的哀叹也暴露了内心的孤独。</p>
+    
+    <div class="quote-block">
+      <div class="quote-text">"愿为西南风，长逝入君怀。君怀开我颜，思尔更挽怀。"</div>
+      <div class="quote-source">——曹植《七哀诗》</div>
+    </div>
+  </div>
+
+  <!-- 代表篇目 -->
+  <div class="section">
+    <div class="section-label">代表篇目</div>
+    <div class="section-title">本卷收录诗作</div>
+    
+    <p class="no-indent">卷二收录曹植黄初时期的代表作，包括诗歌、赋、表文共计八篇，展现了他从意气风发到失意沉沦的转变。</p>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">220年 · 黄初元年</div>
+        <div class="timeline-text">曹丕称帝，曹植被贬为平原侯，从此失去权力中心</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">222年 · 黄初三年</div>
+        <div class="timeline-text">《洛神赋》——借洛神寄托情感，中年心境的缩影</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">约223-224年</div>
+        <div class="timeline-text">《七哀诗》《赠白马王彪》《求自试表》《求通亲亲表》——哀伤与政治诉求</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">225-226年</div>
+        <div class="timeline-text">《野田黄雀行》《当墙欲高行》《吁嗟篇》——失意沉沦的诗篇</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="book-title">子 建 行 年</div>
+  <div>卷二 · 中年转折</div>
+  <div style="margin-top: 8px;">黄初时期 220—226</div>
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+sections.forEach(s => observer.observe(s));
+
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  
+  document.querySelectorAll('.accordion-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.accordion-body').style.maxHeight = '0';
+  });
+  
+  if (!isOpen) {
+    item.classList.add('open');
+    const body = item.querySelector('.accordion-body');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+</script>
+
+</body>
+</html>
